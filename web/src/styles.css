@@ -1,0 +1,232 @@
+:root {
+  --navy: #14213d;
+  --muted: #586581;
+  --blue: #2456d6;
+  --blue-dark: #1a43ad;
+  --blue-soft: #ebf1fe;
+  --bg: #f5f7fa;
+  --surface: #fff;
+  --line: #e1e6ee;
+  --line-strong: #c3ccda;
+  --danger: #b42318;
+  --danger-soft: #fef1f0;
+  --radius: 10px;
+  --radius-small: 7px;
+  --shadow: 0 1px 2px rgba(20, 33, 61, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--navy);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { margin: 0 0 20px; font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+h2 { margin: 32px 0 12px; font-size: 18px; letter-spacing: -0.01em; }
+
+/* ---------- Top bar and navigation ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  min-height: 64px;
+  padding: 10px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+header strong { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -0.01em; }
+header strong::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(to top right, var(--navy) 50%, var(--blue) 50%);
+}
+header label { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0; font-size: 13px; color: var(--muted); white-space: nowrap; }
+header select { min-width: 0; max-width: 100%; }
+nav { display: flex; gap: 4px; }
+nav button { border-color: transparent; background: transparent; color: var(--muted); }
+nav button[aria-current="page"] { background: var(--blue-soft); color: var(--blue-dark); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 32px 28px 64px; }
+
+/* ---------- Buttons and form controls ---------- */
+button, input, select, textarea { font: inherit; color: var(--navy); }
+
+button {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+button:hover { background: var(--blue-soft); color: var(--blue-dark); }
+button[type="submit"] { padding: 10px 20px; background: var(--blue); border-color: var(--blue); color: #fff; }
+button[type="submit"]:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+button:disabled { opacity: 0.55; cursor: progress; }
+
+input, select, textarea {
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+}
+select { cursor: pointer; }
+input::placeholder, textarea::placeholder { color: #737f97; }
+input:hover, select:hover, textarea:hover { border-color: #9aa7bd; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+form textarea { display: block; width: 100%; min-height: 96px; margin: 0 0 12px; resize: vertical; }
+
+/* ---------- Cards and dashboard ---------- */
+.card {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.big { display: flex; flex-direction: column; gap: 8px; max-width: 280px; border-top: 3px solid var(--blue); }
+.big span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.big strong { font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Lead table ---------- */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; font-weight: 600; color: var(--muted); background: #fafbfd; }
+th:first-child { border-top-left-radius: var(--radius); }
+th:last-child { border-top-right-radius: var(--radius); }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--blue-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius); }
+tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius); }
+td:first-child { font-weight: 600; }
+tbody tr:hover td:first-child { color: var(--blue-dark); }
+td:nth-child(2) { text-transform: capitalize; }
+
+/* ---------- Lead detail and notes ---------- */
+section > h1 + p { margin: -10px 0 20px; color: var(--muted); overflow-wrap: anywhere; }
+section > button { margin-bottom: 20px; }
+blockquote {
+  margin: 0;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notes { list-style: none; margin: 0 0 16px; padding: 0; }
+.notes li {
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.notes p { margin: 0 0 6px; min-height: 1em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.notes small { font-size: 12.5px; color: var(--muted); }
+/* "No notes yet." */
+h2 + p { margin: 0 0 16px; padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+
+/* ---------- Enquiry form ---------- */
+.enquiry {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.enquiry input, .enquiry select, .enquiry textarea { width: 100%; min-width: 0; }
+.enquiry textarea { margin: 0; min-height: 120px; }
+/* Status line under the form: sending, thanks, or the reason it failed. */
+.enquiry + p { max-width: 520px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-small); font-weight: 600; }
+
+/* ---------- Loading, error and muted text ---------- */
+/* Loading messages are the only plain paragraphs placed directly in <main>. */
+main > p { margin: 0; padding: 48px 20px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.muted { max-width: 65ch; color: var(--muted); }
+.error { color: var(--danger); }
+p.error { padding: 12px 16px; text-align: left; color: var(--danger); background: var(--danger-soft); border: 1px solid #f5c6c2; border-radius: var(--radius-small); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 860px) {
+  header { gap: 10px 20px; padding: 10px 20px; }
+  main { padding: 24px 20px 48px; }
+  th, td { padding: 12px 10px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  header { position: static; padding: 14px 16px; }
+  header label { width: 100%; margin: 0; }
+  header select { flex: 1; width: 0; }
+  nav { width: 100%; order: 3; }
+  nav button { flex: 1; padding-inline: 6px; }
+  main { padding: 20px 16px 40px; }
+  h1 { font-size: 23px; }
+  input, select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+  button { min-height: 42px; }
+  .big { max-width: none; }
+  .enquiry { padding: 16px; }
+  .enquiry button { width: 100%; }
+
+  /* Each lead becomes a card: name, then labelled details. */
+  table, tbody { display: block; border: 0; background: none; box-shadow: none; }
+  thead { display: none; }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  tbody tr:hover { border-color: var(--blue); }
+  td, tbody tr:hover td { display: block; padding: 0; border: 0; background: none; }
+  td:first-child, td:last-child { grid-column: 1 / -1; }
+  td:first-child { font-size: 16px; }
+  td:nth-child(n + 2) { font-size: 13.5px; }
+  td:nth-child(2)::before { content: "Team: "; }
+  td:nth-child(3)::before { content: "Owner: "; }
+  td:nth-child(4)::before { content: "Notes: "; }
+  td:nth-child(5)::before { content: "Received: "; }
+  td:nth-child(n + 2)::before { color: var(--muted); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
